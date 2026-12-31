@@ -1,32 +1,28 @@
 {
-  "measured_at": "2026-12-31T18:46:24+00:00",
+  "measured_at": "2026-12-31T19:48:24+00:00",
   "machine": {
     "cpu": "x86_64",
     "threads": 20
   },
   "table_format": "iceberg",
-  "months_in_table": 6,
+  "months_in_table": 36,
   "rows": {
-    "full": 3446676,
-    "incremental": 611575
+    "full": 20928579,
+    "incremental": 582304
   },
   "seconds": {
     "full": [
-      47.75,
-      29.55,
-      35.16,
-      29.33,
-      24.52
+      340.71,
+      328.43,
+      317.75
     ],
     "incremental": [
-      13.02,
-      9.71,
-      9.53,
-      8.47,
-      7.99
+      16.87,
+      18.3,
+      16.4
     ]
   },
-  "median_full_s": 29.55,
-  "median_incremental_s": 9.53,
-  "time_saved_pct": 67.7
+  "median_full_s": 328.43,
+  "median_incremental_s": 16.87,
+  "time_saved_pct": 94.9
 }
