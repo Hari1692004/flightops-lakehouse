@@ -1,0 +1,32 @@
+{
+  "measured_at": "2026-12-31T18:46:24+00:00",
+  "machine": {
+    "cpu": "x86_64",
+    "threads": 20
+  },
+  "table_format": "iceberg",
+  "months_in_table": 6,
+  "rows": {
+    "full": 3446676,
+    "incremental": 611575
+  },
+  "seconds": {
+    "full": [
+      47.75,
+      29.55,
+      35.16,
+      29.33,
+      24.52
+    ],
+    "incremental": [
+      13.02,
+      9.71,
+      9.53,
+      8.47,
+      7.99
+    ]
+  },
+  "median_full_s": 29.55,
+  "median_incremental_s": 9.53,
+  "time_saved_pct": 67.7
+}
