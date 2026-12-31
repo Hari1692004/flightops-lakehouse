@@ -1,0 +1,8 @@
+flightops:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('FLIGHTOPS_DATA', '../data') }}/gold.duckdb"
+      threads: 4
+      extensions: "{{ ['iceberg'] if env_var('TABLE_FORMAT', 'iceberg') == 'iceberg' else [] }}"

@@ -7,7 +7,7 @@ name = "flightops-lakehouse"
 version = "0.1.0"
 description = "On-time performance lakehouse built on public US flight records"
 requires-python = ">=3.11"
-dependencies = ["pyspark==3.5.3"]
+dependencies = ["pyspark==3.5.3", "duckdb==2.0.1", "dbt-core==1.12.8", "dbt-duckdb==1.12.0"]
 scripts = {flightops = "flightops.cli:main"}
 
 [project.optional-dependencies]
