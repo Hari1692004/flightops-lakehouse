@@ -12,7 +12,8 @@ def spark_session() -> SparkSession:
         SparkSession.builder.appName("flightops")
         .master("local[*]")
         .config("spark.driver.memory", config.DRIVER_MEMORY)
-        .config("spark.sql.shuffle.partitions", "16")
+        # Small enough pieces for a 36-month load; Spark merges them for small loads.
+        .config("spark.sql.shuffle.partitions", "64")
         .config("spark.sql.session.timeZone", "UTC")
         .config("spark.sql.sources.partitionOverwriteMode", "dynamic")
         .config("spark.ui.showConsoleProgress", "false")
