@@ -6,10 +6,20 @@ permissions: {contents: read}
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        table_format: [parquet, iceberg]
+    env:
+      TABLE_FORMAT: ${{ matrix.table_format }}
+      SPARK_DRIVER_MEMORY: 2g
+      FLIGHTOPS_DATA: /tmp/flightops
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip, cache-dependency-path: pyproject.toml}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: ruff format --check .
