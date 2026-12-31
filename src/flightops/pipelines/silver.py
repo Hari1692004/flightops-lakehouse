@@ -12,6 +12,7 @@ import re
 import time
 from datetime import UTC, datetime
 
+from pyspark import StorageLevel
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
@@ -69,7 +70,8 @@ def run(spark: SparkSession, mode: str = "incremental", months: list[Month] | No
         spark.read.option("header", True).option("escape", '"').option("basePath", str(config.RAW)).csv(paths)
     )
     raw_rows = raw.count()
-    rows = classify(standardize(raw)).cache()
+    # Kept on disk, not in memory: years of rows would leave no room for sorting.
+    rows = classify(standardize(raw)).persist(StorageLevel.DISK_ONLY)
     try:
         counts = {r["status"]: r["count"] for r in rows.groupBy("status").count().collect()}
         # Every raw row must be accounted for before anything is written.
