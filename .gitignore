@@ -1,0 +1,12 @@
+data/
+warehouse/target/
+warehouse/logs/
+logs/
+.venv/
+__pycache__/
+.pytest_cache/
+*.duckdb*
+spark-warehouse/
+derby.log
+warehouse/.user.yml
+*.egg-info/
