@@ -2,7 +2,7 @@
 
 Which US airlines and airports miss their on-time targets, and why? This pipeline loads public flight records from the US Bureau of Transportation Statistics (BTS) into a tested star schema.
 
-**Status: in progress.** Measured so far on six months of real data; see [Results](#results).
+**Status: in progress.** Measured on 36 months of real data; see [Results](#results).
 
 ```
 BTS monthly zip -> raw CSV -> PySpark: clean, check, dedupe -> Iceberg silver tables -> dbt star schema (DuckDB)
@@ -41,18 +41,18 @@ docker compose run --rm app flightops compare
 
 ## Results
 
-Measured on January-June 2025, using Iceberg tables.
+Measured on January 2023-December 2025, using Iceberg tables.
 
 | Measure | Result |
 |---|---|
-| Flight records loaded | 3,446,676 (none rejected) |
-| Full reload of 6 months, median of 5 | 29.55 s |
-| Newest month only, median of 5 | 9.53 s (67.7% less) |
-| Largest gap from official monthly on-time % | 0.00 percentage points |
+| Flight records loaded | 20,928,576 of 20,928,579 raw rows (3 rejected) |
+| Full reload of 36 months, median of 3 | 328.43 s |
+| Newest month only, median of 3 | 16.87 s (94.9% less) |
+| Largest gap from official monthly on-time % | 0.00 percentage points over 36 months |
 
-- **Timings:** they cover the Spark load into silver, not the dbt build. Full reloads ranged from 24.5 to 47.8 s and incremental loads from 8.0 to 13.0 s. Every run is in `results/benchmark.json`. Machine: Intel i7-13650HX, with 8 GB of memory for Docker. The saving grows with the number of months loaded.
+- **Timings:** they cover the Spark load into silver, not the dbt build. Full reloads ranged from 317.8 to 340.7 s and incremental loads from 16.4 to 18.3 s. Every run is in `results/benchmark.json`. Machine: Intel i7-13650HX, with 8 GB of memory for Docker. The saving depends on how many months are loaded: with 6 months it was 67.7%.
 - **Accuracy:** official figures come from the [BTS monthly on-time table](https://www.transtats.bts.gov/HomeDrillChart_Month.asp?Sel_Year=2025&Arr_Del=1). BTS also publishes the raw files, so a match shows that the pipeline keeps and counts flights correctly. It isn't an independent check of the source data.
-- **Airport history:** none of the 346 airports changed version in these six months, so this part is only tested on sample data so far.
+- **Airport history:** 164 of 362 airports have more than one version. Their code, city and state stayed the same, and most of the new IDs first appear on 1 July 2025.
 
 ## Project layout
 
@@ -66,5 +66,5 @@ docs/            design decisions
 
 ## Next
 
-- Airflow schedule and a 36-month backfill
+- Airflow schedule, retries and backfills
 - Dashboard of on-time performance by airline and airport

@@ -10,6 +10,8 @@
 
 **Why DuckDB for the gold layer?** The marts fit on one machine, and it runs free. The dbt models would need small SQL changes to move to Athena or Redshift.
 
+**Why keep the classified rows on disk?** They are read several times: to count, then to write each table. Caching them in memory worked for 6 months but ran out of memory when loading 30 months at once, because it left Spark no room to sort. Keeping them on disk, with more and smaller shuffle partitions, fixed that and keeps each table's full reload a single commit.
+
 **Limits**
 - Airport validity dates are the first dates seen in the loaded data, not official change dates.
 - The table is partitioned by year and month, which suits monthly loads and date filters. Queries by airline alone scan every month.
