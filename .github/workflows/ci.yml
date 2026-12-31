@@ -24,3 +24,8 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest -q
+      - name: End to end on sample data
+        run: |
+          python -m tests.fixtures.bts_sample
+          bash scripts/run.sh
+          bash scripts/run.sh --months 2025-02
