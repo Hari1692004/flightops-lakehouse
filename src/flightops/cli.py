@@ -6,6 +6,7 @@ from importlib import import_module
 
 COMMANDS = {
     "download": "flightops.ingestion.bts",
+    "load": "flightops.pipelines.silver",
 }
 
 
