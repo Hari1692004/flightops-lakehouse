@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    volumes:
+      - .:/app
+      - data:/data          # kept inside Docker: much faster than a Windows folder
+      - ivy:/root/.ivy2     # caches the Iceberg library
+    environment:
+      TABLE_FORMAT: ${TABLE_FORMAT:-iceberg}
+      SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-5g}
+volumes:
+  data:
+  ivy:
