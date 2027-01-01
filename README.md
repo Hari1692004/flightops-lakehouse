@@ -2,10 +2,10 @@
 
 Which US airlines and airports miss their on-time targets, and why? This pipeline loads public flight records from the US Bureau of Transportation Statistics (BTS) into a tested star schema.
 
-**Status: in progress.** Measured on 36 months of real data; see [Results](#results).
+Measured on 36 months of real data; see [Results](#results).
 
 ```
-BTS monthly zip -> raw CSV -> PySpark: clean, check, dedupe -> Iceberg silver tables -> dbt star schema (DuckDB)
+BTS monthly zip -> raw CSV -> PySpark: clean, check, dedupe -> Iceberg silver tables -> dbt star schema (DuckDB) -> Power BI
                                          \-> quarantine table (every rejected row, with its reason)
 ```
 
@@ -56,6 +56,18 @@ docker compose exec airflow airflow backfill create --dag-id flightops_monthly -
 
 This setup is for local use: one machine, SQLite metadata and one run at a time.
 
+## Dashboard
+
+![Power BI report of US flight punctuality in 2025](dashboard/overview.png)
+
+In 2025, 76.3% of flights were on time, down from 77.9% in 2024. Late-arriving aircraft caused 39.2% of delay minutes, and extreme weather 6.4%.
+
+To refresh the data, run the command below, then open `dashboard/FlightOps.pbip` in Power BI Desktop. See [dashboard/README.md](dashboard/README.md) for setup and how to read the figures.
+
+```
+docker compose run --rm app flightops export
+```
+
 ## Results
 
 Measured on January 2023-December 2025, using Iceberg tables.
@@ -74,14 +86,11 @@ Measured on January 2023-December 2025, using Iceberg tables.
 ## Project layout
 
 ```
-src/flightops/   ingestion, transform, storage, pipelines, validation, cli
-warehouse/       dbt project: staging, marts and data tests
+src/flightops/   ingestion, transform, storage, pipelines, validation, export, cli
+warehouse/       dbt project: seeds, staging, marts and data tests
 tests/           unit, integration and sample data
 scripts/         run.sh: load silver, then build gold
 orchestration/   Airflow DAG and its tests
+dashboard/       Power BI project and screenshot
 docs/            design decisions
 ```
-
-## Next
-
-- Dashboard of on-time performance by airline and airport
