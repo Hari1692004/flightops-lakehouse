@@ -9,6 +9,7 @@ COMMANDS = {
     "load": "flightops.pipelines.silver",
     "benchmark": "flightops.pipelines.benchmark",
     "compare": "flightops.validation.official",
+    "export": "flightops.export",
 }
 
 
