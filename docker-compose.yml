@@ -1,6 +1,6 @@
 services:
   app:
-    build: .
+    build: {context: ., target: app}
     volumes:
       - .:/app
       - data:/data          # kept inside Docker: much faster than a Windows folder
@@ -8,6 +8,21 @@ services:
     environment:
       TABLE_FORMAT: ${TABLE_FORMAT:-iceberg}
       SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-5g}
+
+  airflow:                  # local use only: docker compose up -d airflow
+    build: {context: ., target: airflow}
+    profiles: [airflow]
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - .:/app
+      - data:/data
+      - ivy:/root/.ivy2
+      - airflow:/opt/airflow
+    environment:
+      TABLE_FORMAT: ${TABLE_FORMAT:-iceberg}
+      SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-3g}   # leaves room for Airflow
+
 volumes:
   data:
   ivy:
+  airflow:
