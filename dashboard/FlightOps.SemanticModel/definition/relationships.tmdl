@@ -1,0 +1,24 @@
+relationship on_time_months
+	fromColumn: on_time.month_start
+	toColumn: months.month_start
+
+relationship on_time_airlines
+	fromColumn: on_time.airline_code
+	toColumn: airlines.airline_code
+
+relationship on_time_airports
+	fromColumn: on_time.origin_airport_id
+	toColumn: airports.origin_airport_id
+
+relationship delay_causes_months
+	fromColumn: delay_causes.month_start
+	toColumn: months.month_start
+
+relationship delay_causes_airlines
+	fromColumn: delay_causes.airline_code
+	toColumn: airlines.airline_code
+
+relationship delay_causes_airports
+	fromColumn: delay_causes.origin_airport_id
+	toColumn: airports.origin_airport_id
+

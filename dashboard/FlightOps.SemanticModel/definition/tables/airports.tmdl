@@ -1,0 +1,43 @@
+table airports
+	lineageTag: 99689bfc-bc12-403a-89f4-856fb6755798
+
+	column origin_airport_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 14bd8721-ecbf-415f-9f48-d847ca273743
+		summarizeBy: none
+		sourceColumn: origin_airport_id
+
+	column airport_code
+		dataType: string
+		lineageTag: f88d2909-103b-4483-aed2-919ada86f8d4
+		summarizeBy: none
+		sourceColumn: airport_code
+
+	column city
+		dataType: string
+		lineageTag: 6d989b49-2ec0-4968-8d45-6828784129f9
+		summarizeBy: none
+		sourceColumn: city
+
+	column state
+		dataType: string
+		lineageTag: 27004f84-06c4-4506-8bc6-5ab3ef0b371a
+		summarizeBy: none
+		sourceColumn: state
+
+	column airport
+		dataType: string
+		lineageTag: 45815a48-9f38-47c1-b644-016f6bd9f07c
+		summarizeBy: none
+		sourceColumn: airport
+
+	partition airports = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DataFolder & "\airports.parquet"))
+				in
+					Source
+

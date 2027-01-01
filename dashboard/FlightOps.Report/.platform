@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FlightOps"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2c73c0d1-4185-4508-af89-d7779f9839f8"
+  }
+}

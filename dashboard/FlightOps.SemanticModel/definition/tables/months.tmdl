@@ -1,0 +1,42 @@
+table months
+	lineageTag: 5bfde7c5-14ca-40c9-a238-cedcfb6c619f
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 2ce23576-93cb-4922-bfd1-2429fc298514
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b0f09d2-9efa-4c0f-baae-8c90ad39e26c
+		summarizeBy: none
+		sourceColumn: year
+
+	column month_number
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cf3f9e2b-ceef-4af0-9354-ddb349426289
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column month_name
+		dataType: string
+		lineageTag: 4da3653b-1708-46d0-a969-f2de322fb2b5
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+	partition months = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DataFolder & "\months.parquet"))
+				in
+					Source
+

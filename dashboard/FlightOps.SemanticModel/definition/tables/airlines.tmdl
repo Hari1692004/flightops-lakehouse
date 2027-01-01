@@ -1,0 +1,23 @@
+table airlines
+	lineageTag: b6759c13-ab14-40aa-93ff-f5f600d45537
+
+	column airline_code
+		dataType: string
+		lineageTag: 8cef1c69-85e3-40e1-8135-68cc52120a42
+		summarizeBy: none
+		sourceColumn: airline_code
+
+	column airline_name
+		dataType: string
+		lineageTag: 398c1f14-2f47-4973-a8c1-5032ff38fd37
+		summarizeBy: none
+		sourceColumn: airline_name
+
+	partition airlines = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DataFolder & "\airlines.parquet"))
+				in
+					Source
+

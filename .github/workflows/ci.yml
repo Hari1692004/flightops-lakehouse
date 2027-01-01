@@ -29,6 +29,7 @@ jobs:
           python -m tests.fixtures.bts_sample
           bash scripts/run.sh
           bash scripts/run.sh --months 2025-02
+          flightops export
 
   airflow:
     runs-on: ubuntu-latest

@@ -10,3 +10,4 @@ spark-warehouse/
 derby.log
 warehouse/.user.yml
 *.egg-info/
+.pbi/

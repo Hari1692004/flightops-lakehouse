@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 569.157023764138,
+            "y": 204.68182984932253
+          },
+          "nodeIndex": "on_time",
+          "nodeLineageTag": "72ff36d9-f3df-43ed-8ce1-95b0551dda08",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 509.95945934975759,
+            "y": 653.3923691003497
+          },
+          "nodeIndex": "airlines",
+          "nodeLineageTag": "b6759c13-ab14-40aa-93ff-f5f600d45537",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.65879796336117,
+            "y": -50
+          },
+          "nodeIndex": "airports",
+          "nodeLineageTag": "99689bfc-bc12-403a-89f4-856fb6755798",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 261.19798274265656,
+            "y": 350.46126205678388
+          },
+          "nodeIndex": "delay_causes",
+          "nodeLineageTag": "688dc418-1cee-4fa7-bfe5-80e1ad5a9593",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 119.0724537398745
+          },
+          "nodeIndex": "months",
+          "nodeLineageTag": "5bfde7c5-14ca-40c9-a238-cedcfb6c619f",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

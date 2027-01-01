@@ -1,0 +1,118 @@
+table on_time
+	lineageTag: 72ff36d9-f3df-43ed-8ce1-95b0551dda08
+
+	measure 'Total flights' = SUM(on_time[flights])
+		formatString: #,0
+		lineageTag: bca13538-75f8-48cd-91e7-a17bc6a8b406
+
+	/// Share of scheduled flights that arrive under 15 minutes late.
+	measure 'On-time %' = DIVIDE(SUM(on_time[on_time_flights]), SUM(on_time[flights]))
+		formatString: 0.0%
+		lineageTag: 031087f0-5985-47d0-800e-328b097f2e44
+
+	measure 'Cancelled %' = DIVIDE(SUM(on_time[cancelled_flights]), SUM(on_time[flights]))
+		formatString: 0.0%
+		lineageTag: 00ac3c82-a6f4-4dc3-afdf-5fa1d5730da8
+
+	/// The same months one year earlier. Blank unless all of them are loaded.
+	measure 'On-time % last year' =
+			VAR chosen = VALUES(months[month_start])
+			VAR prior_months = SELECTCOLUMNS(chosen, "month", EDATE(months[month_start], -12))
+			VAR prior_loaded = COUNTROWS(INTERSECT(prior_months, ALL(months[month_start])))
+			RETURN
+				IF(
+					prior_loaded = COUNTROWS(chosen),
+					CALCULATE([On-time %], REMOVEFILTERS(months), TREATAS(prior_months, months[month_start]))
+				)
+		formatString: 0.0%
+		lineageTag: 993bd4a2-de57-4c82-8cf7-acf240e28fcb
+
+	/// Percentage points.
+	measure 'Change on last year' =
+			VAR this_year = [On-time %]
+			VAR last_year = [On-time % last year]
+			RETURN
+				IF(NOT ISBLANK(this_year) && NOT ISBLANK(last_year), (this_year - last_year) * 100)
+		formatString: """▲ ""0.0"" pp"";""▼ ""0.0"" pp"";0.0"" pp"""
+		lineageTag: 5af7120b-52fc-4e6f-8fa2-3ed335d6d840
+
+	measure 'Change colour' =
+			VAR change = [Change on last year]
+			RETURN
+				IF(ISBLANK(change), "#5B6577", IF(change < 0, "#C8322F", "#006C10"))
+		isHidden
+		lineageTag: 0a9e93ac-c4d5-44b3-ad27-1ec9ad50c763
+
+	/// Orange when below the average of all airlines and airports in the selected months.
+	measure 'Bar colour' =
+			VAR overall = CALCULATE([On-time %], REMOVEFILTERS(airlines), REMOVEFILTERS(airports))
+			RETURN
+				IF([On-time %] < overall, "#F47230", "#257DE0")
+		isHidden
+		lineageTag: 693a59c5-12a8-4db6-a454-aa393a8760cf
+
+	/// 1 for the ten lowest on-time airports with at least 10,000 departures in the selection.
+	measure 'Lowest 10 busy airports' =
+			VAR busy = FILTER(ALLSELECTED(airports[airport]), [Total flights] >= 10000)
+			RETURN
+				IF([Total flights] >= 10000 && RANKX(busy, [On-time %], , ASC) <= 10, 1)
+		formatString: 0
+		lineageTag: 857f049b-bebb-46d8-af68-457a8948bf5d
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 4fac4ad2-3e9c-484c-91b8-764e28efd19f
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column airline_code
+		dataType: string
+		isHidden
+		lineageTag: eecd0ab6-989c-488b-8983-62f6e699618a
+		summarizeBy: none
+		sourceColumn: airline_code
+
+	column origin_airport_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0e5364a5-44fa-461c-8c37-461175eebe99
+		summarizeBy: none
+		sourceColumn: origin_airport_id
+
+	column flights
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e9fe9df4-88ba-4a20-92d8-6225fbf69e52
+		summarizeBy: sum
+		sourceColumn: flights
+
+	column on_time_flights
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0d982b59-e221-4dd7-bcb0-08f2c4f654c8
+		summarizeBy: sum
+		sourceColumn: on_time_flights
+
+	column cancelled_flights
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 46743903-336b-4029-9b9d-69602c27b12a
+		summarizeBy: sum
+		sourceColumn: cancelled_flights
+
+	partition on_time = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DataFolder & "\on_time.parquet"))
+				in
+					Source
+

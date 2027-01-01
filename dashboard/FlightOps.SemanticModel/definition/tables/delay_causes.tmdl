@@ -1,0 +1,57 @@
+table delay_causes
+	lineageTag: 688dc418-1cee-4fa7-bfe5-80e1ad5a9593
+
+	measure 'Delay minutes' = SUM(delay_causes[delay_min])
+		formatString: #,0
+		lineageTag: 4f65eaee-c012-45b8-a85b-33f1e2bdfc9e
+
+	measure 'Share of delay minutes' = DIVIDE([Delay minutes], CALCULATE([Delay minutes], REMOVEFILTERS(delay_causes[cause])))
+		formatString: 0.0%
+		lineageTag: 842501c4-18bd-48b0-99d1-c4c076c44b77
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 08279230-891b-402e-bc97-2cef68ab3b67
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column airline_code
+		dataType: string
+		isHidden
+		lineageTag: 36f9fc5b-2016-4fb3-be13-c51d32d9036a
+		summarizeBy: none
+		sourceColumn: airline_code
+
+	column origin_airport_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 16e427e9-1edc-425b-aa5a-fd3228f80698
+		summarizeBy: none
+		sourceColumn: origin_airport_id
+
+	column cause
+		dataType: string
+		lineageTag: 01765c34-f36b-47a2-8b3f-b75911b97144
+		summarizeBy: none
+		sourceColumn: cause
+
+	column delay_min
+		dataType: double
+		isHidden
+		lineageTag: d322370a-b784-42c4-b6c4-4dbfa08b1502
+		summarizeBy: sum
+		sourceColumn: delay_min
+
+	partition delay_causes = m
+		mode: import
+		source =
+				let
+					Source = Parquet.Document(File.Contents(DataFolder & "\delay_causes.parquet"))
+				in
+					Source
+
