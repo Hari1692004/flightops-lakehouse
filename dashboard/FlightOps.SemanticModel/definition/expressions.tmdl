@@ -1,0 +1,6 @@
+/// Folder written by `flightops export`. Change it if the repo is somewhere else.
+expression DataFolder = "D:\Claude\flightops-lakehouse\dashboard\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5bdb9591-078b-46be-8eae-76fbf7047ac3
+
+	annotation PBI_ResultType = Text
+

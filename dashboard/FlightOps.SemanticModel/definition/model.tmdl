@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["on_time","delay_causes","airlines","airports","months","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table on_time
+ref table delay_causes
+ref table airlines
+ref table airports
+ref table months
+
+ref cultureInfo en-US
+
