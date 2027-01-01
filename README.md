@@ -39,6 +39,23 @@ To check accuracy, copy the published monthly on-time percentages into `referenc
 docker compose run --rm app flightops compare
 ```
 
+## Schedule it with Airflow
+
+```
+docker compose up -d --build airflow
+docker compose exec airflow cat /opt/airflow/simple_auth_manager_passwords.json.generated
+```
+
+Open http://localhost:8080, sign in as `admin` with that password, and unpause `flightops_monthly`. It runs `download -> load_silver -> build_gold` on the 1st of each month. Unpausing also starts the most recent scheduled run straight away.
+
+BTS publishes about two months late, so each run loads the month three months earlier. To load or reload history, backfill by run date. This loads January to March 2025:
+
+```
+docker compose exec airflow airflow backfill create --dag-id flightops_monthly --from-date 2025-04-01 --to-date 2025-06-02 --max-active-runs 1 --reprocess-behavior completed
+```
+
+This setup is for local use: one machine, SQLite metadata and one run at a time.
+
 ## Results
 
 Measured on January 2023-December 2025, using Iceberg tables.
@@ -61,10 +78,10 @@ src/flightops/   ingestion, transform, storage, pipelines, validation, cli
 warehouse/       dbt project: staging, marts and data tests
 tests/           unit, integration and sample data
 scripts/         run.sh: load silver, then build gold
+orchestration/   Airflow DAG and its tests
 docs/            design decisions
 ```
 
 ## Next
 
-- Airflow schedule, retries and backfills
 - Dashboard of on-time performance by airline and airport

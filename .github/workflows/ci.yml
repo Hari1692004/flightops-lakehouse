@@ -29,3 +29,19 @@ jobs:
           python -m tests.fixtures.bts_sample
           bash scripts/run.sh
           bash scripts/run.sh --months 2025-02
+
+  airflow:
+    runs-on: ubuntu-latest
+    env:
+      AIRFLOW_VERSION: 3.4.1   # keep in step with the Dockerfile
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install Airflow
+        run: >
+          pip install "apache-airflow==${AIRFLOW_VERSION}" pytest
+          --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-3.12.txt"
+      - run: airflow db migrate
+      - run: pytest -q orchestration/tests
