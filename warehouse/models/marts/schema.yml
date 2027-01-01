@@ -37,3 +37,15 @@ models:
     columns:
       - name: mart_key
         data_tests: [unique, not_null]
+  - name: dim_airline
+    description: Airlines that report flights, with their names.
+    columns:
+      - name: airline_code
+        data_tests: [unique, not_null]
+      - name: airline_name
+        data_tests: [unique, not_null]
+  - name: mart_delay_causes_monthly
+    description: Delay minutes by month, airline, origin airport and cause.
+    columns:
+      - name: cause_key
+        data_tests: [unique, not_null]
